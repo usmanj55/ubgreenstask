@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering for the EDGE - Assignment Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .active-nav-item {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            border-left-color: #3b82f6;
+        }
+        /* Custom styles to handle dual language toggles */
+        .lang-en, .lang-id {
+            transition: opacity 0.15s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- HEADER BAR -->
+    <header class="sticky top-0 z-40 w-full bg-white border-b border-slate-200 px-6 py-4 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div class="flex items-center space-x-4">
+            <div class="bg-blue-600 text-white p-2.5 rounded-xl flex items-center justify-center shadow-md shadow-blue-100">
+                <i class="fa-solid fa-graduation-cap text-2xl"></i>
+            </div>
+            <div>
+                <h1 class="font-extrabold text-slate-900 text-xl tracking-tight">
+                    Engineering for the EDGE
+                </h1>
+                <p class="text-xs text-slate-500 font-medium">
+                    <span class="lang-en">Environmental Engineering Technology • Universiti Malaya</span>
+                    <span class="lang-id hidden">Teknologi Rekayasa Lingkungan • Universiti Malaya</span>
+                </p>
+            </div>
+        </div>
+        
+        <!-- Language Switcher and Status Bar -->
+        <div class="flex flex-wrap items-center gap-4">
+            <!-- Language Selector Button Group -->
+            <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+                <button id="btn-en" onclick="setLanguage('en')" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all bg-white text-slate-800 shadow-sm">
+                    English
+                </button>
+                <button id="btn-id" onclick="setLanguage('id')" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-500 hover:text-slate-800">
+                    Indonesia
+                </button>
+            </div>
+
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="lang-en">Active Term Project</span>
+                <span class="lang-id hidden">Proyek Semester Aktif</span>
+            </span>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT LAYOUT -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-6 py-8 flex flex-col lg:flex-row gap-8">
+        
+        <!-- SIDEBAR: QUICK NAVIGATION & INFO -->
+        <aside class="w-full lg:w-64 shrink-0">
+            <div class="sticky top-24 space-y-6">
+                <!-- Course Metadata Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">
+                        <span class="lang-en">General Info</span>
+                        <span class="lang-id hidden">Informasi Umum</span>
+                    </p>
+                    <div class="space-y-3 text-sm text-slate-600">
+                        <div class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-user-tie text-slate-400 mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-slate-800">Dr. Mohd Usman</p>
+                                <p class="text-xs text-slate-400">
+                                    <span class="lang-en">Course Instructor</span>
+                                    <span class="lang-id hidden">Dosen Pengampu</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-paper-plane text-slate-400 mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-slate-800">Dr. Kiki Gustinasari</p>
+                                <p class="text-xs text-slate-400">
+                                    <span class="lang-en">Recipient of Submission</span>
+                                    <span class="lang-id hidden">Penerima Pengumpulan</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-clock text-slate-400 mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-slate-800">5 Days</p>
+                                <p class="text-xs text-slate-400">
+                                    <span class="lang-en">Project Duration</span>
+                                    <span class="lang-id hidden">Durasi Proyek</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-users text-slate-400 mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-slate-800">
+                                    <span class="lang-en">3 Students / Group</span>
+                                    <span class="lang-id hidden">3 Mahasiswa / Kelompok</span>
+                                </p>
+                                <p class="text-xs text-slate-400">
+                                    <span class="lang-en">Team Size Constraint</span>
+                                    <span class="lang-id hidden">Batasan Ukuran Tim</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-file-pdf text-slate-400 mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-slate-800">
+                                    <span class="lang-en">A1 Poster / Infographic</span>
+                                    <span class="lang-id hidden">Poster A1 / Infografis</span>
+                                </p>
+                                <p class="text-xs text-slate-400">
+                                    <span class="lang-en">PDF File Submission</span>
+                                    <span class="lang-id hidden">Pengumpulan File PDF</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation List -->
+                <nav class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm hidden lg:block">
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest px-3 py-2 mb-1">
+                        <span class="lang-en">On This Page</span>
+                        <span class="lang-id hidden">Di Halaman Ini</span>
+                    </p>
+                    <ul class="space-y-1 text-sm font-semibold text-slate-600">
+                        <li>
+                            <a href="#welcome" class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50 border-l-2 border-transparent transition active-nav-item">
+                                <i class="fa-solid fa-bullseye text-blue-500 w-4"></i> 
+                                <span class="lang-en">Welcome</span>
+                                <span class="lang-id hidden">Selamat Datang</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#case-study" class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50 border-l-2 border-transparent transition">
+                                <i class="fa-solid fa-map-location-dot text-emerald-500 w-4"></i> 
+                                <span class="lang-en">Case Study</span>
+                                <span class="lang-id hidden">Studi Kasus</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#deliverables" class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50 border-l-2 border-transparent transition">
+                                <i class="fa-solid fa-layer-group text-amber-500 w-4"></i> 
+                                <span class="lang-en">Deliverables</span>
+                                <span class="lang-id hidden">Output Tugas</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#submission" class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50 border-l-2 border-transparent transition">
+                                <i class="fa-solid fa-circle-info text-rose-500 w-4"></i> 
+                                <span class="lang-en">Guidelines</span>
+                                <span class="lang-id hidden">Panduan</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#rubric" class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50 border-l-2 border-transparent transition">
+                                <i class="fa-solid fa-star text-purple-500 w-4"></i> 
+                                <span class="lang-en">Rubric</span>
+                                <span class="lang-id hidden">Rubrik Penilaian</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- CONTENT SECTION -->
+        <main class="flex-1 space-y-12 min-w-0">
+
+            <!-- SECTION 1: WELCOME & INTRODUCTION -->
+            <section id="welcome" class="scroll-mt-24 space-y-6">
+                <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-3xl p-6 md:p-8 shadow-xl">
+                    <span class="text-xs font-bold tracking-widest uppercase bg-white/20 text-white px-3.5 py-1.5 rounded-full">Universiti Malaya</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mt-4">
+                        Engineering for the EDGE
+                    </h2>
+                    <p class="text-blue-100 text-lg font-medium mt-1">
+                        <span class="lang-en">A Case Study in Sustainable Water Solutions</span>
+                        <span class="lang-id hidden">Studi Kasus dalam Solusi Air Berkelanjutan</span>
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-blue-50 text-blue-600 p-3 rounded-xl hidden sm:flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-message text-xl"></i>
+                        </div>
+                        <div class="space-y-3">
+                            <h3 class="text-xl font-bold text-slate-800">
+                                <span class="lang-en">Welcome to Your Group Assignment!</span>
+                                <span class="lang-id hidden">Selamat Datang di Tugas Kelompok Anda!</span>
+                            </h3>
+                            
+                            <p class="text-slate-600 leading-relaxed italic border-l-4 border-blue-500 pl-4 bg-slate-50 py-3 rounded-r-lg">
+                                <span class="lang-en">"Thank you for your participation in the guest lecture on 'Engineering for the EDGE.' This assignment is designed to test your understanding and application of the lecture's core concepts on sustainable water solutions for rural communities."</span>
+                                <span class="lang-id hidden">"Terima kasih atas partisipasi Anda dalam kuliah tamu tentang 'Engineering for the EDGE.' Tugas ini dirancang untuk menguji pemahaman dan penerapan konsep-konsep inti perkuliahan mengenai solusi air berkelanjutan untuk masyarakat pedesaan."</span>
+                            </p>
+                            <p class="text-right text-xs font-semibold text-blue-600">— Dr. Mohd Usman</p>
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-100">
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <h4 class="font-bold text-slate-800 flex items-center gap-2 text-sm uppercase tracking-wider text-blue-600">
+                                <i class="fa-solid fa-bullseye"></i> 
+                                <span class="lang-en">Assignment Objective</span>
+                                <span class="lang-id hidden">Tujuan Tugas</span>
+                            </h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                <span class="lang-en">Work in a group of 3 to analyze a real-world case study, propose an appropriate technological solution, and develop a comprehensive sustainability plan based on the 5 Key Points discussed in the lecture.</span>
+                                <span class="lang-id hidden">Bekerjalah dalam kelompok yang terdiri dari 3 mahasiswa untuk menganalisis studi kasus nyata, mengusulkan solusi teknologi yang tepat, dan menyusun rencana keberlanjutan yang komprehensif berdasarkan 5 Poin Kunci yang dibahas dalam perkuliahan.</span>
+                            </p>
+                        </div>
+                        <div class="space-y-2 bg-amber-50 border border-amber-200 rounded-xl p-4">
+                            <h4 class="font-bold text-amber-800 flex items-center gap-2 text-sm uppercase tracking-wider">
+                                <i class="fa-solid fa-lightbulb"></i> 
+                                <span class="lang-en">Core Takeaway</span>
+                                <span class="lang-id hidden">Pesan Kunci Inti</span>
+                            </h4>
+                            <p class="text-xs text-amber-950 leading-relaxed font-medium">
+                                <span class="lang-en">The goal is not just to propose a technology, but to create a holistic solution that ensures its long-term success and community ownership.</span>
+                                <span class="lang-id hidden">Tujuannya bukan hanya mengusulkan teknologi, melainkan menciptakan solusi holistik yang menjamin kesuksesan jangka panjang dan kepemilikan oleh masyarakat sekitar.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: THE CASE STUDY -->
+            <section id="case-study" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-6">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <h3 class="text-2xl font-bold text-slate-800 flex items-center gap-3">
+                        <span class="bg-emerald-100 text-emerald-700 w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </span>
+                        <span class="lang-en">The Case Study: SK Bahagia</span>
+                        <span class="lang-id hidden">Studi Kasus: SK Bahagia</span>
+                    </h3>
+                    <span class="text-xs font-extrabold uppercase tracking-widest bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Kuala Krai, Kelantan</span>
+                </div>
+
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 space-y-1">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                            <span class="lang-en">Client Location</span>
+                            <span class="lang-id hidden">Lokasi Klien</span>
+                        </p>
+                        <p class="text-sm font-bold text-slate-800">Kuala Krai, Kelantan</p>
+                        <p class="text-xs text-slate-500">Postcode: 18000</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 space-y-1">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                            <span class="lang-en">School Population</span>
+                            <span class="lang-id hidden">Populasi Sekolah</span>
+                        </p>
+                        <p class="text-sm font-bold text-slate-800">~300 Students</p>
+                        <p class="text-xs text-slate-500">
+                            <span class="lang-en">&amp; 40 Teachers / Staff members</span>
+                            <span class="lang-id hidden">&amp; 40 Guru / Anggota Staf</span>
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 space-y-1">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                            <span class="lang-en">Access & Infrastructure</span>
+                            <span class="lang-id hidden">Akses & Infrastruktur</span>
+                        </p>
+                        <p class="text-sm font-bold text-rose-700">
+                            <span class="lang-en">Geographically Isolated</span>
+                            <span class="lang-id hidden">Terisolasi Secara Geografis</span>
+                        </p>
+                        <p class="text-xs text-slate-500">
+                            <span class="lang-en">No Road Connection • River transit by boat</span>
+                            <span class="lang-id hidden">Tidak Ada Jalan Darat • Transit sungai via perahu</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Google Maps Link Card -->
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <p class="text-xs font-bold uppercase tracking-wider text-blue-700">
+                            <span class="lang-en">📍 Geographical Context</span>
+                            <span class="lang-id hidden">📍 Konteks Geografis</span>
+                        </p>
+                        <p class="text-sm font-bold text-slate-800">Location Code: F575+GX Kuala Krai, Kelantan</p>
+                        <p class="text-xs text-slate-500">
+                            <span class="lang-en">Identify local river basins, surrounding topology, and community access paths using Google Maps.</span>
+                            <span class="lang-id hidden">Identifikasi daerah aliran sungai setempat, topologi sekitar, dan jalur akses komunitas menggunakan Google Maps.</span>
+                        </p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=F575%2BGX+Kuala+Krai,+Kelantan" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-blue-600 text-white hover:bg-blue-700 transition font-bold text-xs py-2.5 px-4 rounded-xl shadow-md shadow-blue-100 shrink-0">
+                        <i class="fa-solid fa-map-marked-alt"></i> 
+                        <span class="lang-en">View on Google Maps</span>
+                        <span class="lang-id hidden">Lihat di Google Maps</span>
+                    </a>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-emerald-50/50 border border-emerald-100 rounded-xl p-4 space-y-2">
+                        <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info text-emerald-600"></i> 
+                            <span class="lang-en">Current Situation & Accessibility</span>
+                            <span class="lang-id hidden">Situasi Terkini & Aksesibilitas</span>
+                        </h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            <span class="lang-en">The school relies heavily on a highly inconsistent municipal water supply experiencing low water pressure and frequent disruptions. However, a nearby stream offers a highly stable and consistent flow of water, making this secondary source a prime alternative that your proposed system can leverage to address the water shortage. While the flow rate is highly dependable year-round, it currently suffers from massive turbidity spikes and biological contamination during seasonal rainfall.</span>
+                            <span class="lang-id hidden">Sekolah ini sangat bergantung pada pasokan air kota yang tidak konsisten yang mengalami tekanan air rendah serta sering terganggu. Namun, aliran sungai di dekatnya menawarkan aliran air yang sangat stabil dan konsisten, menjadikan sumber sekunder ini sebagai alternatif utama yang dapat dimanfaatkan oleh sistem usulan Anda untuk mengatasi kekurangan air. Meskipun debit aliran sangat andal sepanjang tahun, sungai ini saat ini mengalami lonjakan kekeruhan (turbiditas) yang tinggi dan kontaminasi biologis selama musim hujan.</span>
+                        </p>
+                        <p class="text-xs text-slate-600 leading-relaxed font-semibold border-t border-emerald-200/50 pt-2 mt-2">
+                            ⚠️ <span class="text-rose-700 font-bold"><span class="lang-en">Transit & Isolation Challenge:</span><span class="lang-id hidden">Tantangan Transit & Isolasi:</span></span> 
+                            <span class="lang-en">SK Bahagia experiences extreme geographical isolation. There is absolutely no road connection linking the school to town. The community relies entirely on the local river network, using boats as their primary transportation to connect with the outside world. This makes transporting engineering components, treatment chemicals, and heavy machinery exceptionally difficult.</span>
+                            <span class="lang-id hidden">SK Bahagia mengalami isolasi geografis yang ekstrem. Sama sekali tidak ada koneksi jalan darat yang menghubungkan sekolah ke kota terdekat. Komunitas ini sepenuhnya bergantung pada jaringan sungai setempat, menggunakan perahu sebagai transportasi utama mereka untuk terhubung dengan dunia luar. Hal ini membuat pengangkutan komponen teknik, bahan kimia pengolahan, dan mesin berat menjadi sangat sulit.</span>
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-rose-50 border border-rose-150 rounded-xl p-4 space-y-2">
+                            <h4 class="font-bold text-rose-800 text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-triangle-exclamation"></i> 
+                                <span class="lang-en">Problem Statement</span>
+                                <span class="lang-id hidden">Pernyataan Masalah</span>
+                            </h4>
+                            <p class="text-xs text-rose-950 leading-relaxed font-medium italic">
+                                <span class="lang-en">"The school has approached you, as consultants, to provide a permanent, independent, and sustainable solution for clean drinking water."</span>
+                                <span class="lang-id hidden">"Pihak sekolah telah menghubungi Anda, sebagai konsultan, untuk menyediakan solusi permanen, mandiri, dan berkelanjutan untuk air minum bersih."</span>
+                            </p>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-150 rounded-xl p-4 space-y-2 flex flex-col justify-center">
+                            <h4 class="font-bold text-blue-800 text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-gears"></i> 
+                                <span class="lang-en">Student Challenge</span>
+                                <span class="lang-id hidden">Tantangan Mahasiswa</span>
+                            </h4>
+                            <p class="text-xs text-blue-950 font-semibold leading-relaxed">
+                                <span class="lang-en">How can you ensure the health and well-being of students and staff through a sustainable water solution?</span>
+                                <span class="lang-id hidden">Bagaimana Anda dapat memastikan kesehatan dan kesejahteraan siswa serta staf melalui solusi air yang berkelanjutan?</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: THREE MAIN DELIVERABLES -->
+            <section id="deliverables" class="scroll-mt-24 space-y-6">
+                <div class="border-b border-slate-200 pb-3">
+                    <h3 class="text-2xl font-bold text-slate-800 flex items-center gap-3">
+                        <span class="bg-amber-100 text-amber-700 w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </span>
+                        <span class="lang-en">The Three Main Deliverables</span>
+                        <span class="lang-id hidden">Tiga Output Utama Tugas</span>
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-1">
+                        <span class="lang-en">These are the fundamental structured columns required on your final A1 submission poster.</span>
+                        <span class="lang-id hidden">Ini adalah kolom-kolom terstruktur utama yang wajib ada pada poster pengumpulan ukuran A1 Anda.</span>
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-6">
+                    
+                    <!-- Column A -->
+                    <div class="bg-white rounded-2xl border-t-4 border-amber-500 border-x border-b border-slate-200 p-5 shadow-sm space-y-4 flex flex-col">
+                        <div class="bg-amber-50 text-amber-800 text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full w-fit">
+                            COLUMN A
+                        </div>
+                        <h4 class="font-bold text-slate-800">
+                            <span class="lang-en">Understanding Context</span>
+                            <span class="lang-id hidden">Memahami Konteks</span>
+                        </h4>
+                        <p class="text-xs text-slate-400 font-bold uppercase tracking-widest">
+                            <span class="lang-en">Situation Analysis</span>
+                            <span class="lang-id hidden">Analisis Situasi</span>
+                        </p>
+                        
+                        <div class="space-y-3 flex-1 text-xs text-slate-600 font-medium">
+                            <div class="space-y-1">
+                                <p class="font-bold text-slate-700 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-location-crosshairs text-amber-500"></i> 
+                                    <span class="lang-en">Location & Demographics</span>
+                                    <span class="lang-id hidden">Lokasi & Demografi</span>
+                                </p>
+                                <p class="text-slate-500">
+                                    <span class="lang-en">Describe the specific geographic conditions and constraints of the school's setting in Kuala Krai, including extreme isolation parameters.</span>
+                                    <span class="lang-id hidden">Gambarkan kondisi geografis khusus dan hambatan dari lokasi sekolah di Kuala Krai, termasuk parameter isolasi ekstrem.</span>
+                                </p>
+                            </div>
+                            <div class="space-y-1">
+                                <p class="font-bold text-slate-700 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-exclamation text-amber-500"></i> 
+                                    <span class="lang-en">Root Causes</span>
+                                    <span class="lang-id hidden">Akar Masalah</span>
+                                </p>
+                                <p class="text-slate-500">
+                                    <span class="lang-en">Explain infrastructure challenges, rough terrain parameters, meteorological cycles, and logistical limitations (river-boat transit only with no road connection).</span>
+                                    <span class="lang-id hidden">Jelaskan tantangan infrastruktur, parameter medan berat, siklus cuaca, dan hambatan logistik (transportasi kapal sungai karena tidak ada jalan).</span>
+                                </p>
+                            </div>
+                            <div class="space-y-1">
+                                <p class="font-bold text-slate-700 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-people-group text-amber-500"></i> 
+                                    <span class="lang-en">Community Profile</span>
+                                    <span class="lang-id hidden">Profil Masyarakat</span>
+                                </p>
+                                <p class="text-slate-500">
+                                    <span class="lang-en">Take into account local technical expertise, budget profile constraints, and exact impacts of hygiene on educational quality.</span>
+                                    <span class="lang-id hidden">Pertimbangkan tingkat keahlian teknis lokal, batasan profil anggaran, serta dampak langsung dari sanitasi terhadap kualitas pendidikan.</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 text-xs text-slate-500 space-y-1 mt-2">
+                            <p class="font-bold text-slate-700">
+                                <span class="lang-en">Guiding Questions:</span>
+                                <span class="lang-id hidden">Pertanyaan Pemandu:</span>
+                            </p>
+                            <p class="text-slate-500">
+                                <span class="lang-en">What are the underlying systemic issues? How does the community's capacity and boat-only transportation constraint directly affect your engineering design?</span>
+                                <span class="lang-id hidden">Apa saja masalah sistemik yang mendasari hal ini? Bagaimana kapasitas masyarakat dan keterbatasan transportasi perahu mempengaruhi langsung rancangan teknik Anda?</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Column B -->
+                    <div class="bg-white rounded-2xl border-t-4 border-cyan-500 border-x border-b border-slate-200 p-5 shadow-sm space-y-4 flex flex-col">
+                        <div class="bg-cyan-50 text-cyan-800 text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full w-fit">
+                            COLUMN B
+                        </div>
+                        <h4 class="font-bold text-slate-800">
+                            <span class="lang-en">The Proposed Technology</span>
+                            <span class="lang-id hidden">Teknologi yang Diusulkan</span>
+                        </h4>
+                        <p class="text-xs text-slate-400 font-bold uppercase tracking-widest">
+                            <span class="lang-en">Technology Selection & Justification</span>
+                            <span class="lang-id hidden">Pemilihan & Justifikasi Teknologi</span>
+                        </p>
+                        
+                        <div class="space-y-3 flex-1 text-xs text-slate-600 font-medium">
+                            <div class="space-y-1">
+                                <p class="font-bold text-slate-700 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-sliders text-cyan-500"></i> 
+                                    <span class="lang-en">Tech Selection</span>
+                                    <span class="lang-id hidden">Pilihan Teknologi</span>
+                                </p>
+                                <p class="text-slate-500">
+                                    <span class="lang-en">Research and propose any suitable technology that can effectively address the specific water issues faced by SK Bahagia.</span>
+                                    <span class="lang-id hidden">Teliti dan usulkan teknologi tepat guna apa pun yang dapat secara efektif menangani masalah air spesifik yang dihadapi SK Bahagia.</span>
+                                </p>
+                            </div>
+                            <div class="space-y-1">
+                                <p class="font-bold text-slate-700 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-shield-halved text-cyan-500"></i> 
+                                    <span class="lang-en">Engineering Justification</span>
+                                    <span class="lang-id hidden">Justifikasi Teknis</span>
+                                </p>
+                                <p class="text-slate-500">
+                                    <span class="lang-en">Justify why your chosen technology is the most appropriate for this context, considering efficiency, durability, and local conditions.</span>
+                                    <span class="lang-id hidden">Berikan argumentasi mengapa teknologi pilihan Anda adalah yang paling tepat untuk konteks ini, dengan mempertimbangkan efisiensi, ketahanan, dan kondisi lokal.</span>
+                                </p>
+                            </div>
+                            <div class="space-y-1">
+                                <p class="font-bold text-slate-700 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-screwdriver-wrench text-cyan-500"></i> 
+                                    <span class="lang-en">System Configuration</span>
+                                    <span class="lang-id hidden">Konfigurasi Sistem</span>
+                                </p>
+                                <p class="text-slate-500">
+                                    <span class="lang-en">Outline the main operational features such as estimated capacity, power source, and operational needs scaled to meet the requirements of the school population.</span>
+                                    <span class="lang-id hidden">Gambarkan fitur operasional utama seperti kapasitas taksiran, sumber daya, dan kebutuhan operasional yang disesuaikan dengan kebutuhan populasi sekolah.</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-cyan-50/50 rounded-xl p-3 border border-cyan-100 text-xs text-cyan-800 space-y-1 mt-2">
+                            <p class="font-bold text-cyan-950">
+                                <span class="lang-en">Guiding Idea:</span>
+                                <span class="lang-id hidden">Gagasan Pemandu:</span>
+                            </p>
+                            <p class="text-slate-600">
+                                <span class="lang-en">This is open-ended. Focus on justifying how your proposed engineering setup aligns with the unique challenges of rural, high-turbidity stream settings.</span>
+                                <span class="lang-id hidden">Ini bersifat terbuka. Fokuslah untuk membenarkan bagaimana penyiapan teknik yang Anda usulkan selaras dengan tantangan unik lingkungan sungai dengan tingkat kekeruhan tinggi di pedesaan.</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Column C -->
+                    <div class="bg-white rounded-2xl border-t-4 border-purple-500 border-x border-b border-slate-200 p-5 shadow-sm space-y-4 flex flex-col">
+                        <div class="bg-purple-50 text-purple-800 text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full w-fit">
+                            COLUMN C
+                        </div>
+                        <h4 class="font-bold text-slate-800">
+                            <span class="lang-en">The Sustainability Plan</span>
+                            <span class="lang-id hidden">Rencana Keberlanjutan</span>
+                        </h4>
+                        <p class="text-xs text-slate-400 font-bold uppercase tracking-widest">
+                            <span class="lang-en">The 5 Core Principles</span>
+                            <span class="lang-id hidden">5 Prinsip Utama</span>
+                        </p>
+                        
+                        <div class="space-y-3 flex-1 text-xs text-slate-600 font-medium">
+                            <div class="space-y-0.5">
+                                <p class="font-bold text-slate-700">1. <span class="lang-en">Affordable & Appropriate Tech</span><span class="lang-id hidden">Teknologi Terjangkau & Tepat Guna</span></p>
+                                <p class="text-slate-500">
+                                    <span class="lang-en">How does the technology fit the local socioeconomic constraints and infrastructure?</span>
+                                    <span class="lang-id hidden">Bagaimana teknologi ini sesuai dengan kendala sosioekonomi lokal dan infrastruktur?</span>
+                                </p>
+                            </div>
+                            <div class="space-y-0.5">
+                                <p class="font-bold text-slate-700">2. <span class="lang-en">Reliable O&M Protocol</span><span class="lang-id hidden">Protokol O&M yang Andal</span></p>
+                                <p class="text-slate-500">
+                                    <span class="lang-en">Who executes daily checks? Provide a clear framework for training school personnel.</span>
+                                    <span class="lang-id hidden">Siapa yang melakukan pemeriksaan harian? Berikan kerangka kerja yang jelas untuk pelatihan personel sekolah.</span>
+                                </p>
+                            </div>
+                            <div class="space-y-0.5">
+                                <p class="font-bold text-slate-700">3. <span class="lang-en">Community Involvement</span><span class="lang-id hidden">Keterlibatan Masyarakat</span></p>
+                                <p class="text-slate-500">
+                                    <span class="lang-en">How will you generate local ownership and buy-in from parents, teachers, and school administrators?</span>
+                                    <span class="lang-id hidden">Bagaimana Anda akan menciptakan rasa kepemilikan lokal dan dukungan dari orang tua, guru, serta pengelola sekolah?</span>
+                                </p>
+                            </div>
+                            <div class="space-y-0.5">
+                                <p class="font-bold text-slate-700">4. <span class="lang-en">Financial Sustainability</span><span class="lang-id hidden">Keberlanjutan Finansial</span></p>
+                                <p class="text-slate-500">
+                                    <span class="lang-en">Propose a sustainable financial structure to pay for ongoing spare parts and system replacement.</span>
+                                    <span class="lang-id hidden">Usulkan struktur keuangan berkelanjutan untuk membayar suku cadang yang rusak dan penggantian sistem secara berkala.</span>
+                                </p>
+                            </div>
+                            <div class="space-y-0.5">
+                                <p class="font-bold text-slate-700">5. <span class="lang-en">Water Quality Assurance</span><span class="lang-id hidden">Jaminan Kualitas Air</span></p>
+                                <p class="text-slate-500">
+                                    <span class="lang-en">Define testing standards and schedule protocols to guarantee continuous safety compliance.</span>
+                                    <span class="lang-id hidden">Tentukan standar pengujian dan jadwal protokol untuk menjamin kepatuhan keselamatan air yang berkelanjutan.</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION 4: SUBMISSION GUIDELINES -->
+            <section id="submission" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-6">
+                <h3 class="text-2xl font-bold text-slate-800 flex items-center gap-3">
+                    <span class="bg-rose-100 text-rose-700 w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </span>
+                    <span class="lang-en">Submission Guidelines</span>
+                    <span class="lang-id hidden">Panduan Pengumpulan</span>
+                </h3>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl space-y-1">
+                        <span class="text-xs text-slate-400 font-bold uppercase tracking-wider">
+                            <span class="lang-en">Format Requirements</span>
+                            <span class="lang-id hidden">Persyaratan Format</span>
+                        </span>
+                        <p class="text-sm font-bold text-slate-800">
+                            <span class="lang-en">A1 Poster / Infographic File</span>
+                            <span class="lang-id hidden">File Poster A1 / Infografis</span>
+                        </p>
+                        <p class="text-xs text-slate-500">
+                            <span class="lang-en">Strictly PDF submission standard. High-resolution vector output highly recommended.</span>
+                            <span class="lang-id hidden">Standar pengumpulan murni dalam bentuk PDF. Sangat disarankan ekspor vektor resolusi tinggi.</span>
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl space-y-1">
+                        <span class="text-xs text-slate-400 font-bold uppercase tracking-wider">
+                            <span class="lang-en">Timeline Window</span>
+                            <span class="lang-id hidden">Batas Waktu</span>
+                        </span>
+                        <p class="text-sm font-bold text-slate-800">
+                            <span class="lang-en">Duration: 5 Days</span>
+                            <span class="lang-id hidden">Durasi: 5 Hari</span>
+                        </p>
+                        <p class="text-xs text-slate-500">
+                            <span class="lang-en">Submit the PDF file to <strong>Dr. Kiki Gustinasari</strong>.</span>
+                            <span class="lang-id hidden">Kirim berkas PDF kepada <strong>Dr. Kiki Gustinasari</strong>.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-5 space-y-3">
+                    <h4 class="font-bold text-indigo-900 flex items-center gap-2 text-sm uppercase tracking-wider">
+                        <i class="fa-solid fa-robot"></i> 
+                        <span class="lang-en">AI & Generative Tool Usage Policy</span>
+                        <span class="lang-id hidden">Kebijakan Penggunaan AI & Alat Generatif</span>
+                    </h4>
+                    <p class="text-xs text-indigo-950 leading-relaxed font-medium">
+                        <span class="lang-en">Generative AI tools (such as Midjourney, ChatGPT, Canva AI, etc.) are **fully approved** to help generate and design the visual layouts of the final A1 poster or infographic files. However, the scientific parameters, local context details, and engineering calculations must remain robust, accurate, and scientifically validated. <strong>You must include a complete reference list of any sources of information used in your task.</strong></span>
+                        <span class="lang-id hidden">Alat AI generatif (seperti Midjourney, ChatGPT, Canva AI, dll.) adalah **disetujui sepenuhnya** untuk membantu menghasilkan dan mendesain tata letak visual dari berkas poster A1 atau infografis akhir. Namun, parameter ilmiah, detail konteks lokal, dan perhitungan teknik harus tetap kuat, akurat, dan tervalidasi secara ilmiah. <strong>Anda wajib mencantumkan daftar referensi lengkap dari setiap sumber informasi yang Anda gunakan dalam tugas ini.</strong></span>
+                    </p>
+                </div>
+            </section>
+
+            <!-- SECTION 5: ASSESSMENT RUBRIC -->
+            <section id="rubric" class="scroll-mt-24 space-y-6">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-2xl font-bold text-slate-800 flex items-center gap-3">
+                        <span class="bg-purple-100 text-purple-700 w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-star"></i>
+                        </span>
+                        <span class="lang-en">Assessment Rubric</span>
+                        <span class="lang-id hidden">Rubrik Penilaian</span>
+                    </h3>
+                </div>
+
+                <!-- ENGLISH RUBRIC -->
+                <div class="lang-en bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-500 font-bold border-b border-slate-200">
+                                    <th class="p-4 w-36">Criteria</th>
+                                    <th class="p-4 bg-emerald-50 text-emerald-800">Excellent (80-100%)</th>
+                                    <th class="p-4 bg-blue-50 text-blue-800">Good (60-79%)</th>
+                                    <th class="p-4 bg-amber-50 text-amber-800">Satisfactory (40-59%)</th>
+                                    <th class="p-4 bg-rose-50 text-rose-800">Needs Improvement (0-39%)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-600 font-medium">
+                                <tr>
+                                    <td class="p-4 font-bold text-slate-800">Situation Analysis</td>
+                                    <td class="p-4 bg-emerald-50/10 text-slate-600">Deep insight into rural context, root cause mapping, and complete demographic breakdown, incorporating the river transport isolation barriers.</td>
+                                    <td class="p-4 bg-blue-50/10 text-slate-600">Clear identification of primary challenges and basic community/isolation dynamics.</td>
+                                    <td class="p-4 bg-amber-50/10 text-slate-600">Basic problem statement listed; lacks deep context or systemic parameters.</td>
+                                    <td class="p-4 bg-rose-50/10 text-slate-600">Inaccurate mapping or fails to address local geographic conditions.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-bold text-slate-800">Tech Selection &amp; Justification</td>
+                                    <td class="p-4 bg-emerald-50/10 text-slate-600">Flawless, data-driven defense of the chosen technology over alternative systems; highly robust sizing equations. Logistical feasibility via boat is strongly argued.</td>
+                                    <td class="p-4 bg-blue-50/10 text-slate-600">Accurate technology selected with complete parameters and sound reasoning.</td>
+                                    <td class="p-4 bg-amber-50/10 text-slate-600">Chosen technology is appropriate but lacks solid technical specs or sizing models.</td>
+                                    <td class="p-4 bg-rose-50/10 text-slate-600">Selected system is technically invalid or lacks core sizing metrics.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-bold text-slate-800">Sustainability Plan (5 Key Points)</td>
+                                    <td class="p-4 bg-emerald-50/10 text-slate-600">Highly actionable models for all 5 areas. Explicitly details O&amp;M, financial, and testing.</td>
+                                    <td class="p-4 bg-blue-50/10 text-slate-600">Addresses all 5 key points with realistic protocols for operation and community.</td>
+                                    <td class="p-4 bg-amber-50/10 text-slate-600">Missing 1-2 points, or the O&amp;M framework is overly superficial/generic.</td>
+                                    <td class="p-4 bg-rose-50/10 text-slate-600">No structured operation or testing protocol described.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-bold text-slate-800">Visual &amp; Poster Design</td>
+                                    <td class="p-4 bg-emerald-50/10 text-slate-600">Professional layout, structured visual hierarchy, neat diagrams, and intuitive reading flow.</td>
+                                    <td class="p-4 bg-blue-50/10 text-slate-600">Clean design with structured headers and readable diagrams/tables.</td>
+                                    <td class="p-4 bg-amber-50/10 text-slate-600">Acceptable details, but layout is text-heavy or slightly cluttered.</td>
+                                    <td class="p-4 bg-rose-50/10 text-slate-600">Disorganized formatting, unreadable fonts, or lacks structured logical flow.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-bold text-slate-800">Use of AI Assistance</td>
+                                    <td class="p-4 bg-emerald-50/10 text-slate-600">Flawless, creative prompting documentation for visual assets with excellent human verification.</td>
+                                    <td class="p-4 bg-blue-50/10 text-slate-600">Generative AI usage is clearly referenced with appropriate citations and layout reviews.</td>
+                                    <td class="p-4 bg-amber-50/10 text-slate-600">AI tools used for design, but layout or prompt documentation is incomplete.</td>
+                                    <td class="p-4 bg-rose-50/10 text-slate-600">Verbatim copy without critical thinking or missing required AI citations.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- INDONESIAN RUBRIC -->
+                <div class="lang-id hidden bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-500 font-bold border-b border-slate-200">
+                                    <th class="p-4 w-36">Kriteria</th>
+                                    <th class="p-4 bg-emerald-50 text-emerald-800">Sangat Baik (80-100%)</th>
+                                    <th class="p-4 bg-blue-50 text-blue-800">Baik (60-79%)</th>
+                                    <th class="p-4 bg-amber-50 text-amber-800">Cukup (40-59%)</th>
+                                    <th class="p-4 bg-rose-50 text-rose-800">Perlu Perbaikan (0-39%)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-600 font-medium">
+                                <tr>
+                                    <td class="p-4 font-bold text-slate-800">Analisis Situasi</td>
+                                    <td class="p-4 bg-emerald-50/10 text-slate-600">Wawasan mendalam tentang konteks pedesaan, pemetaan akar masalah, dan rincian demografis lengkap, serta memasukkan kendala isolasi transportasi sungai.</td>
+                                    <td class="p-4 bg-blue-50/10 text-slate-600">Identifikasi yang jelas atas tantangan utama dan dinamika komunitas/isolasi dasar.</td>
+                                    <td class="p-4 bg-amber-50/10 text-slate-600">Pernyataan masalah dasar tercantum; kurang memiliki kedalaman konteks atau parameter sistemik.</td>
+                                    <td class="p-4 bg-rose-50/10 text-slate-600">Pemetaan tidak akurat atau gagal membahas kondisi geografis setempat.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-bold text-slate-800">Pemilihan &amp; Justifikasi Teknologi</td>
+                                    <td class="p-4 bg-emerald-50/10 text-slate-600">Justifikasi yang berbasis data yang sempurna atas teknologi pilihan dibanding sistem alternatif; persamaan ukuran yang sangat kokoh. Kelayakan logistik via perahu didebatkan dengan kuat.</td>
+                                    <td class="p-4 bg-blue-50/10 text-slate-600">Teknologi yang tepat dipilih dengan parameter lengkap dan argumentasi logis.</td>
+                                    <td class="p-4 bg-amber-50/10 text-slate-600">Teknologi yang dipilih sudah sesuai tetapi kurang didukung spesifikasi teknis atau model kapasitas yang kuat.</td>
+                                    <td class="p-4 bg-rose-50/10 text-slate-600">Sistem yang dipilih secara teknis tidak valid atau tidak memiliki metrik kapasitas utama.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-bold text-slate-800">Rencana Keberlanjutan (5 Poin)</td>
+                                    <td class="p-4 bg-emerald-50/10 text-slate-600">Model kerja yang sangat aplikatif untuk ke-5 bidang. Menjelaskan secara rinci O&amp;M, finansial, dan pengujian.</td>
+                                    <td class="p-4 bg-blue-50/10 text-slate-600">Membahas 5 poin utama secara jelas dengan protokol realistis untuk operasional dan komunitas.</td>
+                                    <td class="p-4 bg-amber-50/10 text-slate-600">Kehilangan 1-2 poin utama, atau kerangka kerja O&amp;M terlalu dangkal/bersifat umum.</td>
+                                    <td class="p-4 bg-rose-50/10 text-slate-600">Tidak ada deskripsi sistematis mengenai protokol operasional atau pengujian kualitas air.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-bold text-slate-800">Desain Visual &amp; Poster</td>
+                                    <td class="p-4 bg-emerald-50/10 text-slate-600">Tata letak profesional, hierarki visual terstruktur, diagram rapi, dan alur baca yang intuitif.</td>
+                                    <td class="p-4 bg-blue-50/10 text-slate-600">Desain bersih dengan judul terstruktur dan diagram/tabel yang mudah dibaca.</td>
+                                    <td class="p-4 bg-amber-50/10 text-slate-600">Detail dapat diterima, tetapi tata letak terlalu padat teks atau sedikit berantakan.</td>
+                                    <td class="p-4 bg-rose-50/10 text-slate-600">Format tidak teratur, font sulit dibaca, atau tidak memiliki alur logika yang runtut.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-bold text-slate-800">Penggunaan Bantuan AI</td>
+                                    <td class="p-4 bg-emerald-50/10 text-slate-600">Dokumentasi prompt yang kreatif dan sempurna untuk aset visual dengan verifikasi manusia yang sangat baik.</td>
+                                    <td class="p-4 bg-blue-50/10 text-slate-600">Penggunaan AI generatif direferensikan dengan jelas disertai sitasi yang sesuai dan ulasan tata letak.</td>
+                                    <td class="p-4 bg-amber-50/10 text-slate-600">Alat AI digunakan untuk desain, tetapi tata letak atau dokumentasi pembuatan prompt tidak lengkap.</td>
+                                    <td class="p-4 bg-rose-50/10 text-slate-600">Menyalin mentah-mentah dari AI tanpa proses berpikir kritis atau kehilangan sitasi AI yang diwajibkan.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MOTIVATIONAL FOOTER BANNER -->
+            <div class="bg-gradient-to-r from-emerald-500 to-indigo-600 rounded-3xl p-6 md:p-8 text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-1 text-center md:text-left">
+                    <h4 class="text-2xl font-extrabold tracking-tight">
+                        <span class="lang-en">GOOD LUCK WITH YOUR ASSIGNMENT!</span>
+                        <span class="lang-id hidden">SEMOGA SUKSES DENGAN TUGAS ANDA!</span>
+                    </h4>
+                    <p class="text-emerald-100 text-sm font-medium">
+                        <span class="lang-en">"I look forward to seeing your innovative and sustainable solutions."</span>
+                        <span class="lang-id hidden">"Saya tidak sabar untuk melihat solusi inovatif dan berkelanjutan dari Anda."</span>
+                    </p>
+                </div>
+                <div class="text-xs text-center md:text-right shrink-0">
+                    <p class="font-bold text-white">SMART-AQUA Team Universiti Malaya</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="w-full bg-white border-t border-slate-200 py-6 mt-12 text-center text-xs text-slate-400">
+        &copy; 2026 Universiti Malaya • Environmental Engineering Technology. All Rights Reserved.
+    </footer>
+
+    <!-- INTERACTION SCRIPTS -->
+    <script>
+        // Language Toggle Logic
+        function setLanguage(lang) {
+            const btnEn = document.getElementById('btn-en');
+            const btnId = document.getElementById('btn-id');
+            const englishElements = document.querySelectorAll('.lang-en');
+            const indonesianElements = document.querySelectorAll('.lang-id');
+
+            if (lang === 'en') {
+                // Set active states on switcher button
+                btnEn.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition-all bg-white text-slate-800 shadow-sm";
+                btnId.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-500 hover:text-slate-800";
+
+                // Show English elements, hide Indonesian
+                englishElements.forEach(el => el.classList.remove('hidden'));
+                indonesianElements.forEach(el => el.classList.add('hidden'));
+            } else {
+                // Set active states on switcher button
+                btnId.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition-all bg-white text-slate-800 shadow-sm";
+                btnEn.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-500 hover:text-slate-800";
+
+                // Show Indonesian elements, hide English
+                indonesianElements.forEach(el => el.classList.remove('hidden'));
+                englishElements.forEach(el => el.classList.add('hidden'));
+            }
+        }
+
+        // Track Scroll Navigation for Active Style states on sidebar
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('aside nav ul li a');
+            
+            let current = '';
+            sections.forEach(sec => {
+                const sectionTop = sec.offsetTop;
+                if (window.scrollY >= sectionTop - 120) {
+                    current = sec.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active-nav-item');
+                if (item.getAttribute('href') === `#${current}`) {
+                    item.classList.add('active-nav-item');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
